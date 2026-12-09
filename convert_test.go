@@ -41,6 +41,8 @@ func TestFromJSON_Error(t *testing.T) {
 	t.Parallel()
 
 	t.Run("empty JSON", func(t *testing.T) {
+		t.Parallel()
+
 		if _, err := json2yaml.Convert(jsontext.Value(``)); err == nil {
 			t.Fatal("expected error")
 		} else if !errors.Is(err, io.EOF) {
@@ -49,6 +51,8 @@ func TestFromJSON_Error(t *testing.T) {
 	})
 
 	t.Run("invalid JSON", func(t *testing.T) {
+		t.Parallel()
+
 		if _, err := json2yaml.Convert(jsontext.Value(`[{`)); err == nil {
 			t.Fatal("expected error")
 		} else if !errors.Is(err, io.EOF) {
@@ -63,6 +67,8 @@ func TestFromJSON_Error(t *testing.T) {
 	})
 
 	t.Run("invalid mapping key", func(t *testing.T) {
+		t.Parallel()
+
 		if _, err := json2yaml.Convert(jsontext.Value(`[{{}}]`)); err == nil {
 			t.Fatal("expected error")
 		} else if want := `unexpected kind for mapping key: {`; err.Error() != want {
@@ -71,6 +77,8 @@ func TestFromJSON_Error(t *testing.T) {
 	})
 
 	t.Run("invalid JSON map", func(t *testing.T) {
+		t.Parallel()
+
 		synErr := &jsontext.SyntacticError{}
 		if _, err := json2yaml.Convert(jsontext.Value(`{"foo":`)); err == nil {
 			t.Fatal("expected error")
